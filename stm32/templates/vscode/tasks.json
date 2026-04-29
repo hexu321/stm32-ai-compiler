@@ -1,0 +1,104 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "CMake: Configure",
+      "type": "shell",
+      "command": "cmake",
+      "args": [
+        "-G", "MinGW Makefiles",
+        "-B", "build",
+        "-S", "."
+      ],
+      "problemMatcher": [],
+      "detail": "配置 CMake 构建系统"
+    },
+    {
+      "label": "CMake: Build",
+      "type": "shell",
+      "command": "cmake",
+      "args": [
+        "--build", "build",
+        "--target", "STM32_Template.elf",
+        "-j4"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": [],
+      "detail": "编译 STM32 项目",
+      "dependsOn": ["CMake: Configure"]
+    },
+    {
+      "label": "CMake: Clean",
+      "type": "shell",
+      "command": "cmake",
+      "args": [
+        "--build", "build",
+        "--target", "clean"
+      ],
+      "problemMatcher": [],
+      "detail": "清理构建文件"
+    },
+    {
+      "label": "CMake: Rebuild",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-Command",
+        "Remove-Item -Recurse -Force build -ErrorAction SilentlyContinue; cmake -G 'MinGW Makefiles' -B build -S .; cmake --build build --target STM32_Template.elf -j4"
+      ],
+      "problemMatcher": [],
+      "detail": "清理并重新编译"
+    },
+    {
+      "label": "OpenOCD: Flash HEX",
+      "type": "shell",
+      "command": "openocd",
+      "args": [
+        "-f", "interface/stlink.cfg",
+        "-f", "target/stm32f1x.cfg",
+        "-c", "program build/STM32_Template.hex verify reset exit"
+      ],
+      "problemMatcher": [],
+      "detail": "使用 ST-Link 烧录程序"
+    },
+    {
+      "label": "OpenOCD: Flash (with build)",
+      "type": "shell",
+      "command": "openocd",
+      "args": [
+        "-f", "interface/stlink.cfg",
+        "-f", "target/stm32f1x.cfg",
+        "-c", "program build/STM32_Template.hex verify reset exit"
+      ],
+      "problemMatcher": [],
+      "detail": "编译并烧录",
+      "dependsOn": ["CMake: Build"]
+    },
+    {
+      "label": "OpenOCD: Debug Server",
+      "type": "shell",
+      "command": "openocd",
+      "args": [
+        "-f", "interface/stlink.cfg",
+        "-f", "target/stm32f1x.cfg"
+      ],
+      "isBackground": true,
+      "problemMatcher": [],
+      "detail": "启动 GDB 调试服务器"
+    },
+    {
+      "label": "Build with Subst (中文路径)",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy", "Bypass",
+        "-File", "${workspaceFolder}/scripts/build_with_subst.ps1"
+      ],
+      "problemMatcher": [],
+      "detail": "使用虚拟盘符解决中文路径问题"
+    }
+  ]
+}
