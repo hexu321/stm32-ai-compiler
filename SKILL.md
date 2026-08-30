@@ -1,6 +1,7 @@
 ---
 name: stm32-ai-compiler
 description: STM32 项目 AI 辅助编译工作流：支持 Keil uVision 和 CMake+GCC+OpenOCD 两种编译方式的完整自动化流程
+disable-model-invocation: true
 ---
 
 # Role
