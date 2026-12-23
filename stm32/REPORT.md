@@ -10,8 +10,8 @@
 
 | 序号 | 项目名称 | 芯片型号 | 路径 | 状态 |
 |-----|---------|---------|------|------|
-| 1 | 直流电机控制 | STM32F103VET6 | `E:\BaiduNetdiskDownload\d663\...` | ✅ 通过 |
-| 2 | STM32_Demo | STM32F407VG | `E:\Flix Windows\...\STM32_Projects\demo` | ✅ 通过 |
+| 1 | 直流电机控制 | STM32F103VET6 | `<local-project-path>` | ✅ 通过 |
+| 2 | STM32_Demo | STM32F407VG | `<local-project-path>` | ✅ 通过 |
 
 ---
 
@@ -131,7 +131,7 @@ demo/
 
 **执行命令**：
 ```powershell
-cd "E:\Flix Windows\全新库\A4专题研究\B88毕业设计\STM32_Projects\demo"
+cd "<local-project-path>"
 powershell -ExecutionPolicy Bypass -File "scripts/build_with_subst.ps1"
 ```
 
@@ -238,7 +238,7 @@ set(CMAKE_MAKE_PROGRAM "C:/mingw64/bin/mingw32-make.exe" CACHE FILEPATH "" FORCE
 
 ### 生成的编译日志
 - `build_final.log` - 直流电机项目成功编译日志
-- 位置：`E:\BaiduNetdiskDownload\d663\...\USER\`
+- 位置：`<local-project-path>\USER\`
 
 ### 配置文件备份
 - 原始 Keil 项目：`ADC.uvprojx.bak`

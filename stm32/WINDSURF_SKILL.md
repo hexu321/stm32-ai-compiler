@@ -63,8 +63,8 @@ description: STM32 项目 Windsurf 集成编译工具。支持 CMake 配置、�
 
 ```bash
 # 复制模板到项目目录
-copy "E:\Flix Windows\.windsurf\skills\stm32-ai-compiler\stm32\templates\CMakeLists.txt" .
-copy "E:\Flix Windows\.windsurf\skills\stm32-ai-compiler\stm32\templates\vscode\" .vscode\
+copy "stm32\templates\CMakeLists.txt" .
+copy "stm32\templates\vscode\" .vscode\
 
 # 修改 CMakeLists.txt 中的路径
 set(TOOLCHAIN_PREFIX "你的ARM GCC路径")
@@ -99,7 +99,7 @@ Generating HEX and BIN files...
 > STM32: Auto Fix and Rebuild
 
 # 或运行 PowerShell 脚本
-. "E:\Flix Windows\.windsurf\skills\stm32-ai-compiler\stm32\auto_compile_fix.ps1" -MaxRounds 5
+. "stm32\auto_compile_fix.ps1" -MaxRounds 5
 ```
 
 **自动修复范围**：
@@ -292,13 +292,13 @@ add_compile_definitions(STM32F407xx)
 
 ```bash
 # 修复 AC5 → AC6 兼容性问题
-python "E:\Flix Windows\.windsurf\skills\stm32-ai-compiler\stm32\scripts\fix_ac5_compatibility.py" .
+python "stm32\scripts\fix_ac5_compatibility.py" .
 
 # 修复中文路径
-powershell "E:\Flix Windows\.windsurf\skills\stm32-ai-compiler\stm32\scripts\build_with_subst.ps1"
+powershell "stm32\scripts\build_with_subst.ps1"
 
 # 复制默认链接脚本
-copy "E:\Flix Windows\.windsurf\skills\stm32-ai-compiler\stm32\templates\STM32F10x.ld" USER\
+copy "stm32\templates\STM32F10x.ld" USER\
 ```
 
 ---
@@ -390,7 +390,7 @@ text: 22694 | data: 29 | bss: 3808 | Total: 26531 bytes
 Files: .hex (62.5KB), .bin (22.2KB), .elf (181.7KB)
 ```
 
-**完整文档**: [GCC编译成功案例.md](../../../../../BaiduNetdiskDownload/2014-%E6%97%A0%E5%88%B7%E7%94%B5%E6%9C%BA%E9%A9%B1%E5%8A%A8-%E4%BB%BF%E7%9C%9F%E8%AE%BE%E8%AE%A1(32+1602+BLDC+L293D)/02%20-%20%E6%BA%90%E7%A8%8B%E5%BA%8F%E5%B7%A5%E7%A8%8B%E6%96%87%E4%BB%B6/%E5%B7%A5%E7%A8%8B%E6%96%87%E4%BB%B6-Keil5/GCC%E7%BC%96%E8%AF%91%E6%88%90%E5%8A%9F%E6%A1%88%E4%BE%8B.md)
+**完整文档**: 本地案例记录未随本仓库发布。
 
 ---
 

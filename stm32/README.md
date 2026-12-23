@@ -1,6 +1,6 @@
 # STM32 CMake 编译 - AI 技能包
 
-> **位置**：`E:\Flix Windows\.windsurf\skills\stm32-ai-compiler\stm32`
+> **位置**：`stm32`
 > 
 > **用途**：让 AI 助手能够独立完成 STM32 项目的 CMake 编译配置
 
@@ -37,11 +37,11 @@ stm32/
 
 ```powershell
 # 复制 CMake 模板到项目目录
-Copy-Item "E:\Flix Windows\.windsurf\skills\stm32-ai-compiler\stm32\templates\CMakeLists.txt" "项目路径\CMakeLists.txt"
+Copy-Item "stm32\templates\CMakeLists.txt" "项目路径\CMakeLists.txt"
 
 # 复制 VSCode 配置
 mkdir "项目路径\.vscode"
-Copy-Item "E:\Flix Windows\.windsurf\skills\stm32-ai-compiler\stm32\templates\vscode\*" "项目路径\.vscode\"
+Copy-Item "stm32\templates\vscode\*" "项目路径\.vscode\"
 ```
 
 ---
@@ -118,7 +118,7 @@ Copy-Item "E:\Flix Windows\.windsurf\skills\stm32-ai-compiler\stm32\templates\vs
 ## 📝 实战记录
 
 ### 测试项目 1：直流电机控制
-- **路径**：`E:\BaiduNetdiskDownload\d663\基于STM32控制直流电机加减速正反转设计\1. 源程序`
+- **路径**：`<local-project-path>`
 - **芯片**：STM32F103VET6 (High Density)
 - **结果**：✅ 编译成功（0 Error, 1 Warning）
 - **修复**：
@@ -126,7 +126,7 @@ Copy-Item "E:\Flix Windows\.windsurf\skills\stm32-ai-compiler\stm32\templates\vs
   - Naked function 语法修复
 
 ### 测试项目 2：STM32_Projects/demo
-- **路径**：`E:\Flix Windows\全新库\A4专题研究\B88毕业设计\STM32_Projects\demo`
+- **路径**：`<local-project-path>`
 - **芯片**：STM32F407VG
 - **结果**：✅ 编译成功（`[100%] Built target demo.elf`）
 - **配置**：已完整配置 CMake + VSCode 集成
